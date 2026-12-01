@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Message sent - Northpeak Store</title><script src="data.js"></script></head><body>
+<script>nav()</script>
+<h1>Thanks!</h1>
+<p id="msg"></p>
+<script>
+document.getElementById("msg").textContent =
+  `Message received from ${param("name")} (${param("email")}) about "${param("topic")}": ${param("message")}`;
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>Search - Northpeak Store</title><script src="data.js"></script></head><body>
+<script>nav()</script>
+<h1>Search results</h1>
+<ul id="list"></ul>
+<script>
+const q = (param("q") || "").toLowerCase().trim();
+const hits = PRODUCTS.filter(p => q && (p.name + " " + p.category).toLowerCase().includes(q));
+document.getElementById("list").innerHTML = hits.length ? hits.map(row).join("") : "<li>No products found.</li>";
+</script>
+</body></html>

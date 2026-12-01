@@ -1,0 +1,22 @@
+<!doctype html><html><head><title>Northpeak Store</title><script src="data.js"></script></head><body>
+<script>nav()</script>
+<h1>Northpeak Store</h1>
+<p>Outdoor, kitchen and everyday gear.</p>
+<form action="search.html" method="get">
+  <input name="q" placeholder="Search products" aria-label="Search products">
+  <button type="submit">Search</button>
+</form>
+<h2>Newsletter</h2>
+<form id="nl">
+  <input id="nl-email" type="email" placeholder="Your email" aria-label="Newsletter email">
+  <button type="submit">Subscribe</button>
+</form>
+<p id="nl-msg"></p>
+<script>
+document.getElementById("nl").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = document.getElementById("nl-email").value.trim();
+  document.getElementById("nl-msg").textContent = v.includes("@") ? `Subscribed ${v}` : "Please enter a valid email";
+});
+</script>
+</body></html>

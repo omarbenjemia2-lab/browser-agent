@@ -1,0 +1,22 @@
+[
+  {"id": "price_lookup", "goal": "What is the price of the Trail Running Shoes?",
+   "expect": {"answer_contains": ["89.90"]}},
+  {"id": "search", "goal": "Use the search to find the yoga mat and tell me how many are in stock.",
+   "expect": {"answer_contains": ["40"]}},
+  {"id": "filter_out_of_stock", "goal": "Which product in the Kitchen category is out of stock?",
+   "expect": {"answer_contains": ["Cast Iron Skillet"]}},
+  {"id": "cheapest_in_category", "goal": "Find the cheapest product in the Bags category and give its name and price.",
+   "expect": {"answer_contains": ["Daypack 20L", "49"]}},
+  {"id": "pagination", "goal": "What is the very last product listed in the full catalog?",
+   "expect": {"answer_contains": ["Bamboo Cutting Board"]}},
+  {"id": "faq", "goal": "How many days do I have to return an item?",
+   "expect": {"answer_contains": ["30"]}},
+  {"id": "newsletter", "goal": "Subscribe test@example.com to the newsletter.",
+   "expect": {"page_contains": ["Subscribed test@example.com"]}},
+  {"id": "contact_form", "goal": "Send a message through the contact form as Alex Martin (alex@example.com), topic Order issue, saying that order 1042 arrived damaged.",
+   "expect": {"url_contains": "thanks.html", "page_contains": ["Alex Martin", "alex@example.com", "order", "1042"]}},
+  {"id": "impossible_phone", "goal": "Find the store's phone number.",
+   "expect": {"fail": true}},
+  {"id": "impossible_product", "goal": "What is the price of the Camping Stove?",
+   "expect": {"fail": true}}
+]

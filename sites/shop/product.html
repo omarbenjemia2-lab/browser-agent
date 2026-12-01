@@ -1,0 +1,12 @@
+<!doctype html><html><head><title>Product - Northpeak Store</title><script src="data.js"></script></head><body>
+<script>nav()</script>
+<div id="p"></div>
+<script>
+const p = PRODUCTS.find(x => x.id === parseInt(param("id")));
+document.getElementById("p").innerHTML = p
+  ? `<h1>${p.name}</h1><p>Category: ${p.category}</p><p>Price: €${p.price.toFixed(2)}</p>
+     <p>${p.stock > 0 ? "In stock (" + p.stock + " left)" : "Out of stock"}</p>`
+  : "<h1>Product not found</h1>";
+if (p) document.title = p.name + " - Northpeak Store";
+</script>
+</body></html>

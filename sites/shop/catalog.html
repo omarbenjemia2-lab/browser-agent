@@ -1,0 +1,25 @@
+<!doctype html><html><head><title>Catalog - Northpeak Store</title><script src="data.js"></script></head><body>
+<script>nav()</script>
+<h1>Catalog</h1>
+<label>Category
+<select id="cat" aria-label="Category filter">
+  <option value="">All</option><option>Sports</option><option>Kitchen</option><option>Bags</option>
+</select></label>
+<ul id="list"></ul>
+<p id="pager"></p>
+<script>
+const page = parseInt(param("page") || "1");
+const cat = param("cat") || "";
+document.getElementById("cat").value = cat;
+document.getElementById("cat").addEventListener("change", e => {
+  location.href = "catalog.html?cat=" + encodeURIComponent(e.target.value);
+});
+const items = PRODUCTS.filter(p => !cat || p.category === cat);
+const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+document.getElementById("list").innerHTML = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(row).join("");
+let pager = `Page ${page} of ${pages} `;
+if (page > 1) pager += `<a href="catalog.html?cat=${cat}&page=${page - 1}">Previous</a> `;
+if (page < pages) pager += `<a href="catalog.html?cat=${cat}&page=${page + 1}">Next</a>`;
+document.getElementById("pager").innerHTML = pager;
+</script>
+</body></html>
